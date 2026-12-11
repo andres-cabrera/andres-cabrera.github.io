@@ -2,8 +2,35 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Andrés Cabrera</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrés Cabrera | Administración de Sistemas, Infraestructura y Desarrollo Web</title>
+    <meta name="description" content="Andrés Cabrera: más de 10 años de experiencia en IT. Administración de sistemas, análisis de infraestructura y redes, y desarrollo web. Trabajo 100% remoto.">
+    <meta name="author" content="Andrés Cabrera">
+    <link rel="canonical" href="https://andres-cabrera.com/">
+    <meta name="theme-color" content="#1e2846">
+
+    <!-- Open Graph / redes sociales (vista previa al compartir el enlace) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://andres-cabrera.com/">
+    <meta property="og:title" content="Andrés Cabrera | Administración de Sistemas, Infraestructura y Desarrollo Web">
+    <meta property="og:description" content="Más de 10 años de experiencia en IT. Administración de sistemas, infraestructura y desarrollo web. Trabajo 100% remoto.">
+    <meta property="og:image" content="https://andres-cabrera.com/media/profilePictureUrl.jpg">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Datos estructurados para buscadores -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andrés Cabrera",
+        "url": "https://andres-cabrera.com/",
+        "image": "https://andres-cabrera.com/media/profilePictureUrl.jpg",
+        "jobTitle": "Administrador de Sistemas e Infraestructura IT",
+        "sameAs": ["https://www.linkedin.com/in/andres-cabrera-it/", "https://github.com/andres-cabrera"]
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234a90e2'/%3E%3Ctext x='50' y='50' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3EAC%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,38 +38,37 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="index.css">
 </head>
-<body class="page-loading">
-    <!-- Loading screen overlay -->
-    <div class="loading-overlay">
+<body>
+    <!-- Loading screen overlay (CSS-only: fades out on its own, page never depends on JS to be visible) -->
+    <div class="loading-overlay" aria-hidden="true">
         <div class="loading-content">
-            <h1>Andrés Cabrera</h1>
             <div class="loading-spinner"></div>
-            <p>Cargando...</p>
         </div>
     </div>
 
     <header>
         <div class="container">
-            <a href="https://andres-cabrera.github.io" class="logo-link">
-                <div class="logo">AC</div>
+            <a href="/" class="logo-link" aria-label="Andrés Cabrera - Inicio">
+                <div class="logo" aria-hidden="true">AC</div>
             </a>
-            <nav>
-                <a href="#about" data-es="Sobre mí" data-en="About me">Sobre mí</a>
+            <nav aria-label="Principal">
+                <a href="#about"data-es="Sobre mí" data-en="About me">Sobre mí</a>
                 <a href="#stack" data-es="Stack" data-en="Stack">Stack</a>
                 <a href="#skills" data-es="Habilidades" data-en="Skills">Habilidades</a>
                 <a href="#services" data-es="Servicios" data-en="Services">Servicios</a>
                 <a href="#final" data-es="Contacto" data-en="Contact">Contacto</a>
-                <div class="language-switch">
-                    <button id="lang-es" class="lang-btn active" data-lang="es">ES</button>
-                    <button id="lang-en" class="lang-btn" data-lang="en">EN</button>
+                <div class="language-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" id="lang-es" class="lang-btn active" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+                    <button type="button" id="lang-en" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
                 </div>
             </nav>
         </div>
     </header>
 
+    <main>
     <section id="about">
         <!-- Gradient Background Effect -->
-        <div class="gradient-background">
+        <div class="gradient-background" aria-hidden="true">
             <div class="gradient-sphere sphere-1"></div>
             <div class="gradient-sphere sphere-2"></div>
             <div class="gradient-sphere sphere-3"></div>
@@ -55,8 +81,12 @@
         <div class="container about-content">
             <div class="img-container"></div>
             <div class="texto">
-                <h2 class="grow-title" data-es="Soy <span class='accent-color'>Andrés!</span>" data-en="I'm <span class='accent-color'>Andres!</span>"><span class="inner">Soy <span class="accent-color">Andrés!</span></span></h2>
-                <p id="typewriter" data-es="Con más de 10 años de experiencia en IT, especializado en Administración de Sistemas, Análisis de Infraestructura y Desarrollo Web, listo para aportar soluciones tecnológicas de vanguardia a tus proyectos." data-en="With over 10 years of IT experience, specialized in Systems Administration, Infrastructure Analysis and Web Development, ready to bring cutting-edge technology solutions to your projects."></p>
+                <h1 class="grow-title" data-es="¡Soy <span class='accent-color'>Andrés!</span>" data-en="I'm <span class='accent-color'>Andres!</span>"><span class="inner">¡Soy <span class="accent-color">Andrés!</span></span></h1>
+                <p id="typewriter" data-es="Con más de 10 años de experiencia en IT, especializado en Administración de Sistemas, Análisis de Infraestructura y Desarrollo Web, listo para aportar soluciones tecnológicas de vanguardia a tus proyectos." data-en="With over 10 years of IT experience, specialized in Systems Administration, Infrastructure Analysis and Web Development, ready to bring cutting-edge technology solutions to your projects.">Con más de 10 años de experiencia en IT, especializado en Administración de Sistemas, Análisis de Infraestructura y Desarrollo Web, listo para aportar soluciones tecnológicas de vanguardia a tus proyectos.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://www.linkedin.com/in/andres-cabrera-it/" data-es="Contactar" data-en="Contact">Contactar</a>
+                    <a class="btn btn-ghost" href="#services" data-es="Ver servicios" data-en="See services">Ver servicios</a>
+                </div>
             </div>
         </div>
     </section>
@@ -68,31 +98,31 @@
                 <div class="swiper swiper-row-1">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/cisco/white" alt="Cisco">
+                            <img src="https://cdn.simpleicons.org/cisco/white" alt="Cisco" width="80" height="80" loading="lazy" decoding="async">
                             <p>Cisco</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/ubiquiti/white" alt="Ubiquiti">
+                            <img src="https://cdn.simpleicons.org/ubiquiti/white" alt="Ubiquiti" width="80" height="80" loading="lazy" decoding="async">
                             <p>Ubiquiti</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/mikrotik/white" alt="Mikrotik">
+                            <img src="https://cdn.simpleicons.org/mikrotik/white" alt="Mikrotik" width="80" height="80" loading="lazy" decoding="async">
                             <p>Mikrotik</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="media/logos/Watchguard.svg" alt="Watchguard">
+                            <img src="media/logos/Watchguard.svg" alt="Watchguard" width="80" height="80" loading="lazy" decoding="async">
                             <p>Watchguard</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://www.vectorlogo.zone/logos/microsoft/microsoft-icon.svg" alt="Microsoft" class="logo-bright">
+                            <img src="https://www.vectorlogo.zone/logos/microsoft/microsoft-icon.svg" alt="Microsoft" width="80" height="80" loading="lazy" decoding="async" class="logo-bright">
                             <p>Microsoft</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/linux/white" alt="Linux">
+                            <img src="https://cdn.simpleicons.org/linux/white" alt="Linux" width="80" height="80" loading="lazy" decoding="async">
                             <p>Linux</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="media/logos/Microsoft_Azure.svg.png" alt="Azure" class="logo-bright">
+                            <img src="media/logos/Microsoft_Azure.svg.png" alt="Azure" width="80" height="80" loading="lazy" decoding="async" class="logo-bright">
                             <p>Azure</p>
                         </div>
                     </div>
@@ -100,31 +130,31 @@
                 <div class="swiper swiper-row-2">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/vmware/white" alt="VMware">
+                            <img src="https://cdn.simpleicons.org/vmware/white" alt="VMware" width="80" height="80" loading="lazy" decoding="async">
                             <p>VMware</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/fortinet/white" alt="Fortinet">
+                            <img src="https://cdn.simpleicons.org/fortinet/white" alt="Fortinet" width="80" height="80" loading="lazy" decoding="async">
                             <p>Fortinet</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://www.vectorlogo.zone/logos/zabbix/zabbix-icon.svg" alt="Zabbix" class="logo-bright">
+                            <img src="https://www.vectorlogo.zone/logos/zabbix/zabbix-icon.svg" alt="Zabbix" width="80" height="80" loading="lazy" decoding="async" class="logo-bright">
                             <p>Zabbix</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/grafana/white" alt="Grafana">
+                            <img src="https://cdn.simpleicons.org/grafana/white" alt="Grafana" width="80" height="80" loading="lazy" decoding="async">
                             <p>Grafana</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/bitdefender/white" alt="Bitdefender">
+                            <img src="https://cdn.simpleicons.org/bitdefender/white" alt="Bitdefender" width="80" height="80" loading="lazy" decoding="async">
                             <p>Bitdefender</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/docker/white" alt="Docker">
+                            <img src="https://cdn.simpleicons.org/docker/white" alt="Docker" width="80" height="80" loading="lazy" decoding="async">
                             <p>Docker</p>
                         </div>
                         <div class="swiper-slide">
-                            <img src="https://cdn.simpleicons.org/python/white" alt="Python">
+                            <img src="https://cdn.simpleicons.org/python/white" alt="Python" width="80" height="80" loading="lazy" decoding="async">
                             <p>Python</p>
                         </div>
                     </div>
@@ -146,11 +176,16 @@
                     <p data-es="Cuando se trata de la administración de sistemas y bases de datos, estoy listo para abordar desafíos y encontrar soluciones eficaces." data-en="When it comes to systems and database administration, I'm ready to tackle challenges and find effective solutions.">Cuando se trata de la administración de sistemas y bases de datos, estoy listo para abordar desafíos y encontrar soluciones eficaces.</p>
                 </div>
                 <div class="card">
-                    <h3 data-es="Desarrollo Web: Python | HTML | CSS | Javascript | React" data-en="Web Development: Python | HTML | CSS | Javascript | React">Desarrollo Web: Python | HTML | CSS | Javascript | React</h3>
+                    <h3 data-es="Desarrollo Web" data-en="Web Development">Desarrollo Web</h3>
+                    <ul class="tags" aria-label="Tecnologías">
+                        <li>Python</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                    </ul>
                     <p data-es="Cuando se trata de abordar desafíos en el desarrollo web, tengo experiencia en la resolución de problemas utilizando HTML, CSS, JavaScript y React para lograr soluciones efectivas." data-en="When it comes to tackling web development challenges, I have experience solving problems using HTML, CSS, JavaScript and React to achieve effective solutions.">Cuando se trata de abordar desafíos en el desarrollo web, tengo experiencia en la resolución de problemas utilizando HTML, CSS, JavaScript y React para lograr soluciones efectivas.</p>
-                    <a href="https://andres-cabrera.github.io/retroarena/">
-                        <button data-es="Demo Web" data-en="Web Demo">Demo Web</button>
-                    </a>
+                    <a class="btn" href="https://andres-cabrera.com/retroarena/" data-es="Demo Web" data-en="Web Demo">Demo Web</a>
                 </div>
             </div>
         </div>
@@ -190,7 +225,7 @@
 
     <section id="final">
         <!-- Gradient Background Effect -->
-        <div class="gradient-background">
+        <div class="gradient-background" aria-hidden="true">
             <div class="gradient-sphere sphere-1"></div>
             <div class="gradient-sphere sphere-2"></div>
             <div class="gradient-sphere sphere-3"></div>
@@ -201,10 +236,10 @@
         </div>
 
         <h2 data-es="¿Tienes alguna duda o consulta?" data-en="Have a Question or Inquiry?">¿Tienes alguna duda o consulta?</h2>
-        <a href="https://www.linkedin.com/in/andres-cabrera-it/">
-            <button data-es="Contactar" data-en="Contact">Contactar</button>
-        </a>
+        <a class="btn" href="https://www.linkedin.com/in/andres-cabrera-it/" data-es="Contactar" data-en="Contact">Contactar</a>
     </section>
+
+    </main>
 
     <footer>
         <div class="container">

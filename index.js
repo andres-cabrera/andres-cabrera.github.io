@@ -1,10 +1,14 @@
-// Page loading animation
+// Respect the OS "reduce motion" accessibility setting
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize particle effect in #about section
-    initParticlesEffect();
-    
-    // Initialize particle effect in #final section
-    initParticlesEffectFinal();
+    if (!prefersReducedMotion) {
+        // Initialize particle effect in #about section
+        initParticlesEffect();
+
+        // Initialize particle effect in #final section
+        initParticlesEffectFinal();
+    }
     
     // Initialize typewriter effect
     initTypewriterEffect();
@@ -12,12 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize Swiper carousel for Stack section
     initStackCarousel();
     
-    // Remove loading screen and show page
-    setTimeout(function() {
-        document.body.classList.remove('page-loading');
-        document.body.classList.add('page-loaded');
-    }, 1000);
-
     // Language switcher functionality
     // Get saved language or default to 'es'
     const savedLanguage = localStorage.getItem('language') || 'es';
@@ -37,14 +35,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Add mousemove event to all buttons for light follow effect
-    const buttons = document.querySelectorAll('button');
+    const buttons = document.querySelectorAll('button, .btn');
     buttons.forEach(button => {
         button.addEventListener('mousemove', function(e) {
             const rect = button.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            
-            const beforeElement = button.querySelector('::before');
+
             button.style.setProperty('--mouse-x', x + 'px');
             button.style.setProperty('--mouse-y', y + 'px');
         });
@@ -85,10 +82,10 @@ function setLanguage(lang) {
     // Update active button
     const buttons = document.querySelectorAll('.lang-btn');
     buttons.forEach(btn => {
-        btn.classList.remove('active');
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
-    
-    document.getElementById(`lang-${lang}`).classList.add('active');
     
     // Update html lang attribute
     document.documentElement.lang = lang;
@@ -309,7 +306,16 @@ function initTypewriterEffect() {
     const twText = out.getAttribute(`data-${currentLang}`);
     
     if (!twText) return;
-    
+
+    // Without animation, just show the full text (it is also in the HTML for search engines / no-JS)
+    if (prefersReducedMotion) {
+        out.textContent = twText;
+        return;
+    }
+
+    // Clear the static text so it can be typed out
+    out.textContent = '';
+
     let idx = 0;
     const initialDelay = 1400; // wait for title animation (900ms + 400ms delay + buffer)
     const charDelay = 10; // ms per character
@@ -383,6 +389,15 @@ window.restartTypewriter = function() {
 
 // Initialize Stack Carousel with Swiper
 function initStackCarousel() {
+    if (typeof Swiper === 'undefined') return; // CDN failed to load: logos still show as a static row
+
+    // With reduced motion the carousels stay still
+    if (prefersReducedMotion) {
+        new Swiper('.swiper-row-1', { slidesPerView: 'auto', spaceBetween: 30, allowTouchMove: true });
+        new Swiper('.swiper-row-2', { slidesPerView: 'auto', spaceBetween: 30, allowTouchMove: true });
+        return;
+    }
+
     // Primera fila - movimiento de izquierda a derecha
     const swiperRow1 = new Swiper('.swiper-row-1', {
         loop: true,
