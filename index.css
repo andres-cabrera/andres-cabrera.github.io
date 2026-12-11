@@ -26,10 +26,6 @@ body{
     overflow-x: hidden;
 }
 
-body.page-loading {
-    opacity: 0;
-}
-
 /* Loading screen overlay */
 .loading-overlay {
     position: fixed;
@@ -43,6 +39,7 @@ body.page-loading {
     justify-content: center;
     z-index: 9999;
     opacity: 1;
+    pointer-events: none;
     animation: fadeOutOverlay 0.3s ease-out 0.5s forwards;
 }
 
@@ -50,18 +47,6 @@ body.page-loading {
     text-align: center;
     color: white;
     animation: slideUpContent 0.7s ease-out;
-}
-
-.loading-content h1 {
-    font-size: 3em;
-    margin: 0;
-    font-weight: bold;
-    animation: fadeInText 0.5s ease-out;
-    display: none;
-}
-
-.loading-content p {
-    display: none;
 }
 
 .loading-spinner {
@@ -102,32 +87,6 @@ body.page-loading {
     }
 }
 
-@keyframes fadeInText {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Page entrance animation */
-@keyframes fadeInPage {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-body.page-loaded {
-    animation: fadeInPage 1s ease-out;
-    opacity: 1;
-}
-
 h1{ font-size: clamp(2rem, 4vw, 3.5em);}
 h2{ font-size: clamp(1.5rem, 3vw, 2.7em);}
 h3{ font-size: clamp(1.25rem, 2.5vw, 2em);}
@@ -135,7 +94,10 @@ p{ font-size: clamp(1rem, 1.5vw, 1.25em);}
 ul{ list-style: none;}
 li { font-size: clamp(1rem, 1.5vw, 1.25em);}
 
-button{
+button, .btn{
+    display: inline-block;
+    text-decoration: none;
+    font-family: inherit;
     font-size: clamp(1rem, 2vw, 1.5em);
     font-weight: bold;
     padding: clamp(8px, 1vw, 10px) clamp(20px, 3vw, 30px);
@@ -152,7 +114,7 @@ button{
     --mouse-y: 50%;
 }
 
-button::before {
+button::before, .btn::before {
     content: '';
     position: absolute;
     top: var(--mouse-y);
@@ -166,12 +128,12 @@ button::before {
     transition: width 0.6s, height 0.6s;
 }
 
-button:hover::before {
+button:hover::before, .btn:hover::before {
     width: 80px;
     height: 80px;
 }
 
-button:hover{
+button:hover, .btn:hover{
     background-color: rgb(88, 88, 228);
     box-shadow: 0 8px 25px rgba(62, 62, 206, 0.5);
 }
@@ -336,7 +298,8 @@ header a:hover {
     overflow: visible;
 }
 
-#about h2 {
+#about h1 {
+    font-size: clamp(1.5rem, 3vw, 2.7em);
     color: white;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     font-weight: 800;
@@ -766,20 +729,12 @@ header a:hover {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-#skills .card a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    margin-top: auto;
-}
-
-#skills .card a button {
+#skills .card .btn {
     font-size: 1.1em;
     background-color: rgb(50, 70, 130);
 }
 
-#skills .card a button:hover {
+#skills .card .btn:hover {
     background-color: rgb(70, 95, 160);
 }
 
@@ -884,20 +839,23 @@ header a:hover {
     background: linear-gradient(180deg, rgb(50, 70, 130), rgb(70, 95, 160));
 }
 
-#services li:hover {
+#services li:hover,
+#services li:focus-visible {
     transform: translateX(10px);
     box-shadow: 0 8px 25px rgba(62, 62, 206, 0.2);
     color: rgb(62, 62, 206);
     min-height: 180px;
 }
 
-#services li:hover .card-title {
+#services li:hover .card-title,
+#services li:focus-visible .card-title {
     opacity: 0;
     transform: translateY(-20px);
     pointer-events: none;
 }
 
-#services li:hover .card-description {
+#services li:hover .card-description,
+#services li:focus-visible .card-description {
     opacity: 1;
     transform: translateY(0);
 }
@@ -939,10 +897,6 @@ header a:hover {
     z-index: 10;
 }
 
-#final button {
-    position: relative;
-    z-index: 10;
-}
 
 #final > * {
     position: relative;
@@ -961,7 +915,7 @@ header a:hover {
     text-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
-#final button{
+#final .btn{
     font-size: 5vw;
     background-color: white;
     color: #667eea;
@@ -969,7 +923,7 @@ header a:hover {
     transition: all 0.3s ease;
 }
 
-#final button:hover {
+#final .btn:hover {
     transform: scale(1.1);
     box-shadow: 0 10px 40px rgba(0,0,0,0.3);
 }
@@ -1112,7 +1066,7 @@ footer .container {
         font-size: 5em;
     }
 
-    #final button{
+    #final .btn{
         font-size: 2em;
     }
 
@@ -1191,5 +1145,41 @@ section {
     100% { 
         transform: translateY(0) scaleY(1); 
         opacity: 1; 
+    }
+}
+/* ========================================
+   Accesibilidad
+   ======================================== */
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #5fa8ff;
+    outline-offset: 3px;
+}
+
+/* Respetar la preferencia del sistema de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .loading-overlay,
+    .particles-container {
+        display: none;
+    }
+
+    .grow-title .inner {
+        transform: none;
+        opacity: 1;
     }
 }
