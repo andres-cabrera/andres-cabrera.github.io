@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) deja afuera las carpetas que empiezan con punto.
+# .well-known/assetlinks.json tiene que publicarse para que la app de Titan Horde en Android abra sin barra del navegador.
+include:
+  - .well-known
