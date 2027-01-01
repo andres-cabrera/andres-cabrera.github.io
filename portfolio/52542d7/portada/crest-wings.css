@@ -1,0 +1,87 @@
+/* Keep the current title box. Center the 905 × 286 Alpha crest inside the
+   1420 × 342 box so the old trails fit on small screens as well. */
+.bso-crest{
+  display:block;position:relative;isolation:isolate;aspect-ratio:1420/342;
+  margin-inline:auto;user-select:none;pointer-events:none;
+}
+.bso-crest::before{
+  content:"";position:absolute;inset:2% 8% -15%;z-index:-2;
+  background:radial-gradient(closest-side,#090311f0 0%,#100818c4 50%,transparent);
+}
+.bso-crest>span{position:absolute;display:block}
+.bso-crest>span::before,.bso-crest>span::after{content:"";position:absolute;inset:0}
+
+/* Alpha 0.40.9. Both halves of cell 18, each 210 × 300. The glints
+   use the same sprite rectangles and inherit the exact wing rotation. */
+.bso-crest .bso-left{
+  left:calc(248.45 * 100% / 1420);transform-origin:95% 76%;
+  --pos:57.142857% 80%;--turn:1;--tilt:55deg;--hue:#9fcbffc9;
+  --light:brightness(1.15) url(#crest-feathers) drop-shadow(0 0 4px #8195e965) drop-shadow(0 0 11px #4b61e155);
+}
+.bso-crest .bso-right{
+  left:calc(936.25 * 100% / 1420);transform-origin:5% 76%;
+  --pos:71.428571% 80%;--turn:-1;--tilt:125deg;--hue:#ff9077c9;
+  --light:url(#crest-carmine) brightness(1.15) url(#crest-feathers) drop-shadow(0 0 4px #e55c6665) drop-shadow(0 0 11px #df304055);
+}
+.bso-crest :is(.bso-left,.bso-right){
+  --atlas:url(../assets/dragon/evo2.png);
+  top:calc(47.42 * 100% / 342);width:calc(235.3 * 100% / 1420);aspect-ratio:210/300;
+  animation:bso-lift 2s ease-in-out infinite alternate;
+}
+.bso-crest :is(.bso-left,.bso-right)::before{
+  background:var(--atlas) var(--pos) / 800% 600% no-repeat;filter:var(--light);
+}
+.bso-crest :is(.bso-left,.bso-right)::after{
+  opacity:0;mask:var(--atlas) var(--pos) / 800% 600% no-repeat;
+  background:linear-gradient(var(--tilt),transparent 41%,var(--hue) 47%,#fffce6 50%,var(--hue) 53%,transparent 59%) 0 0 / 340% 100% no-repeat;
+  mix-blend-mode:screen;animation:bso-sweep 4s ease-in-out infinite;
+}
+@keyframes bso-lift{
+  from{transform:rotate(calc(-4deg * var(--turn)))}
+  to{transform:rotate(calc(5deg * var(--turn)))}
+}
+@keyframes bso-sweep{
+  0%,12%{opacity:0;background-position:calc(50% + 50% * var(--turn)) 0}
+  26%,38%{opacity:.72}
+  54%,100%{opacity:0;background-position:calc(50% - 50% * var(--turn)) 0}
+}
+
+/* Only take the 433 × 178 lettering at (412,83) from the soundtrack. */
+.bso-crest .bso-type{
+  left:calc(482.5 * 100% / 1420);top:calc(135 * 100% / 342);
+  width:calc(455 * 100% / 1420);aspect-ratio:433/178;
+  filter:drop-shadow(0 2px 2px #09030e) drop-shadow(0 0 7px #13030dca);
+}
+.bso-crest .bso-type::before,.bso-crest .bso-lower,.bso-crest .bso-type::after{
+  background:url(../assets/ui/alpha-title-4014.png) calc(41200% / 821) calc(8300% / 1076) / calc(125400% / 433) calc(125400% / 178) no-repeat;
+  filter:url(#bso-gold) saturate(.95);
+}
+/* The two rows of the original lettering are separated at y=83 of 178. */
+.bso-crest .bso-type::before{clip-path:inset(0 0 53.37%)}
+.bso-crest .bso-lower{
+  position:absolute;inset:0;clip-path:inset(46.63% 0 0);
+  filter:url(#bso-gold) saturate(.90);
+}
+.bso-crest .bso-type::after{
+  opacity:0;filter:url(#bso-gold) brightness(3.2) saturate(.22) sepia(.18);
+  mask:linear-gradient(105deg,transparent 44%,#0003 47%,#000 50%,#0003 53%,transparent 56%) 0 0 / 340% 100% no-repeat;
+  animation:bso-letters 4s linear infinite;
+}
+@keyframes bso-letters{
+  0%,10.75%{opacity:0;mask-position:82% 0}
+  17%,43%{opacity:.72}
+  49%,100%{opacity:0;mask-position:18% 0}
+}
+/* The center of the original light field sits at (710,199). */
+.bso-crest>.crest-light{
+  position:absolute;z-index:-1;display:block;pointer-events:none;image-rendering:auto;
+  top:calc(-14100% / 342);height:calc(60000% / 342);width:calc(55000% / 1420);
+}
+.crest-light[data-side=left]{left:0;transform:scaleX(-1)}
+.crest-light[data-side=right]{right:0}
+/* Freeze the current pose, including reflections, without hiding the threads. */
+:is([data-landing-paused],[data-held]) .bso-crest>span,
+:is([data-landing-paused],[data-held]) .bso-crest>span::after{animation-play-state:paused}
+@supports not (mask-image:linear-gradient(black,transparent)){
+  .bso-crest>span::after{display:none}
+}
