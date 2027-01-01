@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" fill="none">
+<defs>
+ <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#84b7ff" opacity=".27"/></pattern>
+ <radialGradient id="light"><stop stop-color="#1e70fa" stop-opacity=".45"/><stop offset="1" stop-color="#0a4aef" stop-opacity="0"/></radialGradient>
+ <linearGradient id="box" x2=".84" y2="1"><stop stop-color="#2466c0"/><stop offset="1" stop-color="#081836"/></linearGradient>
+ <linearGradient id="lid" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0c306b"/><stop offset="1" stop-color="#378dfa"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#75adff"/><stop offset=".52" stop-color="#c3edff"/><stop offset="1" stop-color="#3877e5"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#408bff" stop-opacity="0"/><stop offset=".6" stop-color="#3c8bff"/><stop offset="1" stop-color="#99eaff"/></linearGradient>
+ <g id="envelope" stroke-linejoin="round">
+   <rect width="176" height="118" rx="15" fill="url(#box)"/>
+   <path d="M5 112 76 51 Q88 42 100 51L171 112" stroke="#66adff"/>
+   <path d="M2 13Q3 1 15 1H161Q173 1 174 13L100 72Q88 81 76 72Z" fill="url(#lid)" stroke="url(#edge)" stroke-width="1.8"/>
+   <rect width="176" height="118" rx="15" stroke="url(#edge)" stroke-width="1.8"/>
+ </g>
+</defs>
+<ellipse cx="232" cy="146" rx="200" ry="144" fill="url(#light)"/>
+<path fill="url(#grid)" d="M32 42H392V257H32z"/>
+<g stroke="#5599ff" stroke-opacity=".4">
+ <circle cx="237" cy="145" r="124" stroke-dasharray="2 6"/>
+ <circle cx="237" cy="145" r="105" opacity=".55"/>
+ <path d="M98 64h12m-6-6v12m247 6h12m-6-6v12M93 222h10m-5-5v10M372 198h10m-5-5v10"/>
+</g>
+<g transform="translate(130,99) rotate(-9 88 60)">
+ <use href="#envelope" transform="translate(40,-30)" opacity=".25"/>
+ <use href="#envelope" transform="translate(20,-15)" opacity=".55"/>
+ <use href="#envelope"/>
+</g>
+<g stroke="url(#line)" stroke-width="2" stroke-linecap="round">
+ <path d="M37 118h74M24 144h80M52 170h63M76 196h32"/>
+</g>
+<g fill="#8ccfff"><circle cx="192" cy="30" r="3"/><circle cx="111" cy="118" r="2.6"/><circle cx="115" cy="170" r="2.6"/><circle cx="335" cy="66" r="2"/><circle cx="183" cy="257" r="2"/></g>
+<circle cx="312" cy="193" r="36" fill="#061632" stroke="#1b508f" stroke-width="2"/>
+<circle cx="312" cy="193" r="29" fill="url(#lid)" stroke="url(#edge)" stroke-width="1.5"/>
+<path d="m299 193 9 9 17-18" stroke="#e9f5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

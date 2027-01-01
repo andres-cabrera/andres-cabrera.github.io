@@ -34,8 +34,8 @@
 <link rel="preload" as="font" href="./portfolio/52542d7/fonts/DMSans_700Bold.woff" type="font/woff" crossorigin>
 <link rel="preload" as="image" href="./portfolio/52542d7/media/andres.jpg">
 <link rel="stylesheet" href="./portfolio/52542d7/portada/crest-wings.css">
-<link rel="stylesheet" href="./portfolio/52542d7/style.css">
-<script defer src="./portfolio/52542d7/main.js"></script><script type="module" src="./portfolio/52542d7/portada/crest-light.js"></script>
+<link rel="stylesheet" href="./portfolio/f36d5db/style.css">
+<script defer src="./portfolio/f36d5db/main.js"></script><script type="module" src="./portfolio/52542d7/portada/crest-light.js"></script>
 </head>
 <body>
 <a href="#main" class="skip"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
@@ -52,6 +52,7 @@
   <section id="inicio" class="hero" aria-labelledby="name">
     <div class="mesh" aria-hidden="true"></div>
     <canvas id="network" aria-hidden="true"></canvas>
+    <canvas id="wave" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <div class="intro">
         <p class="location mono"><svg aria-hidden="true" class="icon pin" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-pin"></use></svg>Montevideo, Uruguay</p>
@@ -74,13 +75,14 @@
 <g clip-path="url(#cutout)"><image href="./portfolio/52542d7/media/andres.jpg" width="400" height="400"/><rect width="400" height="400" fill="url(#ice)" style="mix-blend-mode:screen"/></g></svg>
       </div>
     </div>
+    <button type="button" class="wave-control" aria-controls="wave" aria-label="Pausar fondo animado" hidden><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-pause"></use></svg><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-play"></use></svg></button>
   </section>
   <div class="stack" id="stack"><ul class="wrap" aria-label="Tecnologías"><li><svg aria-hidden="true" class="icon linux" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-linux"></use></svg>Linux</li><li><svg aria-hidden="true" class="icon docker" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-docker"></use></svg>Docker</li><li><svg aria-hidden="true" class="icon postgresql" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-postgresql"></use></svg>PostgreSQL</li><li><svg aria-hidden="true" class="icon python" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-python"></use></svg>Python</li><li><svg aria-hidden="true" class="icon grafana" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-grafana"></use></svg>Grafana</li><li><svg aria-hidden="true" class="icon javascript" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-javascript"></use></svg>JavaScript</li><li><svg aria-hidden="true" class="icon git" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-git"></use></svg>Git</li></ul></div>
   <section id="experiencia" class="wrap section">
     <div class="section-head"><h2><span lang="es">Experiencia</span><span lang="en">Experience</span><b aria-hidden="true">.</b></h2><div class="cert"><svg aria-hidden="true" class="icon award" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-award"></use></svg> ITIL® 4 Foundation <span>2026</span></div></div>
     <div class="career">
       <article><div class="job"><div class="job-symbol"><svg aria-hidden="true" class="icon terminal" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-terminal"></use></svg></div><div><h3>Linux Sysadmin &amp; Deployment Engineer</h3><p>Arnaldo Castro</p></div></div>
-        <p><span lang="es">Administro entornos Linux y coordino despliegues de aplicaciones. Trabajo con bases de datos, servidores de correo y monitoreo para mantener los servicios en funcionamiento.</span><span lang="en">I manage Linux environments and coordinate application deployments. I work with databases, mail servers and monitoring systems to keep services running.</span></p>
+        <p><span lang="es">Administro servidores Linux en producción y coordino despliegues de aplicaciones. Automatizo relevamientos con Ansible, diagnostico bloqueos en PostgreSQL y atiendo incidentes y alertas de seguridad junto con desarrolladores y administradores de bases de datos.</span><span lang="en">I manage production Linux servers and coordinate application deployments. I automate server inventory checks with Ansible, diagnose PostgreSQL locking issues and work with developers and database administrators to resolve incidents and security alerts.</span></p>
       </article>
       <article><div class="job"><div class="job-symbol"><svg aria-hidden="true" class="icon game" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-game"></use></svg></div><div><h3><span lang="es">Fundador y director</span><span lang="en">Founder & Director</span></h3><p>Andresoft Games</p></div></div>
         <p><span lang="es">Dirijo el desarrollo de Titan Horde, desde el diseño del combate y la identidad visual hasta las pruebas de rendimiento y la publicación de cada versión.</span><span lang="en">I lead development on Titan Horde, from combat design and visual direction to performance testing and the release of each version.</span></p>
@@ -126,9 +128,85 @@
       <button class="motion" aria-label="Pausar animación"><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-pause"></use></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-play"></use></svg></button>
     </article>
     <div class="cases">
-      <article><p class="mono"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-mail"></use></svg><span lang="es">Infraestructura</span><span lang="en">Infrastructure</span></p><h3><span lang="es">Migración de Exchange a Zimbra</span><span lang="en">Exchange to Zimbra migration</span></h3>
-      <p><span lang="es">Trabajé en la migración de correo corporativo entre ambas plataformas. Probé la autenticación de usuarios y la sincronización de buzones antes del cambio.</span><span lang="en">I worked on a corporate email migration between the two platforms. I tested user authentication and mailbox synchronization ahead of the switch.</span></p></article>
-      <article><p class="mono"><svg aria-hidden="true" class="icon server" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-server"></use></svg><span lang="es">Sistemas</span><span lang="en">Systems</span></p><h3><span lang="es">Laboratorio de pruebas Linux</span><span lang="en">Linux test lab</span></h3><p><span lang="es">Convertí una laptop en un servidor Rocky Linux para probar configuraciones de red, administrar servicios a distancia y preparar pruebas de rendimiento de Titan Horde.</span><span lang="en">I turned a laptop into a Rocky Linux server to test network configurations, manage services remotely and prepare performance tests for Titan Horde.</span></p></article>
+      <article class="case" id="zimbra" aria-labelledby="zimbra-title">
+        <div class="case-intro">
+          <p class="mono"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-mail"></use></svg><span lang="es">Correo corporativo</span><span lang="en">Enterprise email</span></p>
+          <h3 id="zimbra-title"><span lang="es">Migración de Exchange a Zimbra</span><span lang="en">Exchange to Zimbra migration</span></h3>
+          <p><span lang="es">Participé en la puesta en marcha de Zimbra Network Edition y probé la migración de correo, calendarios y contactos. Hoy administro la plataforma en producción.</span><span lang="en">I helped deploy Zimbra Network Edition and tested the migration of email, calendars and contacts. I now manage the platform in production.</span></p>
+          <ul class="tools-list"><li>Zimbra</li><li>Linux</li><li>Active Directory</li><li>imapsync</li></ul>
+        </div>
+        <details>
+          <summary aria-describedby="zimbra-title"><span class="expand"><span lang="es">Ver detalles</span><span lang="en">View details</span></span><span class="collapse"><span lang="es">Ocultar detalles</span><span lang="en">Hide details</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-plus"></use></svg></summary>
+          <ul class="case-notes">
+            <li><span lang="es">Validé en laboratorio la sincronización de buzones, las reglas de correo y el acceso con las credenciales de Active Directory.</span><span lang="en">In the lab, I verified mailbox synchronization, mail filters and sign-in with Active Directory credentials.</span></li>
+            <li><span lang="es">Probé el envío de correo entre las dos plataformas para que los usuarios pudieran migrar por etapas.</span><span lang="en">I tested mail delivery between the two platforms to support a phased migration.</span></li>
+            <li><span lang="es">Actualicé Zimbra por etapas y verifiqué la entrega después de cada cambio. Durante los reinicios, los mensajes quedaron en cola y se entregaron al restablecerse el servicio.</span><span lang="en">I upgraded Zimbra in stages and checked delivery after each change. Messages queued during restarts and were delivered once service resumed.</span></li>
+            <li><span lang="es">Administro cuentas, permisos y buzones compartidos. Reviso a diario los respaldos completos e incrementales.</span><span lang="en">I manage accounts, permissions and shared mailboxes. I check full and incremental backups daily.</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="case" id="monitoreo" aria-labelledby="monitoreo-title">
+        <div class="case-intro">
+          <p class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span lang="es">Monitoreo</span><span lang="en">Monitoring</span></p>
+          <h3 id="monitoreo-title"><span lang="es">Monitoreo de infraestructura</span><span lang="en">Infrastructure monitoring</span></h3>
+          <p><span lang="es">Configuré alertas y paneles para seguir la disponibilidad de aplicaciones web, servicios de correo y bases de datos.</span><span lang="en">I set up alerts and dashboards to track the availability of web applications, email services and databases.</span></p>
+          <ul class="tools-list"><li>Zabbix</li><li>Grafana</li></ul>
+        </div>
+        <details>
+          <summary aria-describedby="monitoreo-title"><span class="expand"><span lang="es">Ver detalles</span><span lang="en">View details</span></span><span class="collapse"><span lang="es">Ocultar detalles</span><span lang="en">Hide details</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-plus"></use></svg></summary>
+          <ul class="case-notes">
+            <li><span lang="es">Definí comprobaciones HTTP en Zabbix para verificar que cada aplicación devolviera el contenido esperado.</span><span lang="en">I configured HTTP checks in Zabbix to verify that each application returned the expected content.</span></li>
+            <li><span lang="es">Reuní el estado de los servicios en paneles de Grafana. Ante una alerta, comparo los datos del panel con los registros del sistema para distinguir incidentes de falsas alarmas.</span><span lang="en">I built Grafana dashboards to show service health. When an alert fires, I compare dashboard data with system logs to distinguish incidents from false alarms.</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="case" id="certificados" aria-labelledby="certificados-title">
+        <div class="case-intro">
+          <p class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.4 4.9-5.1"/></svg><span lang="es">Seguridad</span><span lang="en">Security</span></p>
+          <h3 id="certificados-title"><span lang="es">Seguridad y certificados TLS</span><span lang="en">Security and TLS certificates</span></h3>
+          <p><span lang="es">Renové certificados que protegen varios sitios web y apliqué los cambios sin interrumpir el servicio.</span><span lang="en">I renewed certificates for multiple websites and applied the changes without interrupting service.</span></p>
+          <ul class="tools-list"><li>OpenSSL</li><li>Apache</li><li>ModSecurity</li></ul>
+        </div>
+        <details>
+          <summary aria-describedby="certificados-title"><span class="expand"><span lang="es">Ver detalles</span><span lang="en">View details</span></span><span class="collapse"><span lang="es">Ocultar detalles</span><span lang="en">Hide details</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-plus"></use></svg></summary>
+          <ul class="case-notes">
+            <li><span lang="es">Comprobé la correspondencia entre cada certificado y su clave privada, y validé la cadena de confianza con OpenSSL.</span><span lang="en">I matched each certificate to its private key and validated the chain of trust with OpenSSL.</span></li>
+            <li><span lang="es">Guardé una copia de la configuración anterior y recargué el servicio web para activar los certificados nuevos.</span><span lang="en">I backed up the previous configuration and reloaded the web service to activate the new certificates.</span></li>
+            <li><span lang="es">También reviso reportes de vulnerabilidades, aplico parches y documento los cambios.</span><span lang="en">I also review vulnerability reports, apply patches and document changes.</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="case" id="despliegues" aria-labelledby="despliegues-title">
+        <div class="case-intro">
+          <p class="mono"><svg class="icon terminal" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-terminal"></use></svg><span lang="es">Operaciones</span><span lang="en">Operations</span></p>
+          <h3 id="despliegues-title"><span lang="es">Automatización y despliegues</span><span lang="en">Automation and deployments</span></h3>
+          <p><span lang="es">Uso Ansible para relevar servidores Linux y GitLab CI para desplegar aplicaciones en contenedores.</span><span lang="en">I use Ansible to collect Linux server inventory data and GitLab CI to deploy containerized applications.</span></p>
+          <ul class="tools-list"><li>Ansible</li><li>Docker</li><li>GitLab CI</li></ul>
+        </div>
+        <details>
+          <summary aria-describedby="despliegues-title"><span class="expand"><span lang="es">Ver detalles</span><span lang="en">View details</span></span><span class="collapse"><span lang="es">Ocultar detalles</span><span lang="en">Hide details</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-plus"></use></svg></summary>
+          <ul class="case-notes">
+            <li><span lang="es">Actualizo el inventario de máquinas virtuales con información que recopilo en varios servidores a la vez.</span><span lang="en">I update the virtual machine inventory using data gathered from multiple servers at once.</span></li>
+            <li><span lang="es">Trabajo con Docker Compose y Portainer para administrar los servicios y coordino los despliegues con los equipos de desarrollo.</span><span lang="en">I manage services with Docker Compose and Portainer and coordinate deployments with development teams.</span></li>
+            <li><span lang="es">Antes de cada cambio en producción preparo una forma de volver atrás. Después verifico el servicio y registro el resultado en Redmine.</span><span lang="en">I prepare a rollback plan before each production change, then check the service and record the outcome in Redmine.</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="case" id="laboratorio" aria-labelledby="laboratorio-title">
+        <div class="case-intro">
+          <p class="mono"><svg class="icon server" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-server"></use></svg><span lang="es">Proyecto personal</span><span lang="en">Personal project</span></p>
+          <h3 id="laboratorio-title"><span lang="es">Laboratorio de pruebas Linux</span><span lang="en">Linux test lab</span></h3>
+          <p><span lang="es">Convertí una laptop en un servidor Rocky Linux para probar configuraciones de red y administrar servicios a distancia.</span><span lang="en">I turned a laptop into a Rocky Linux server to test network configurations and manage services remotely.</span></p>
+          <ul class="tools-list"><li>Rocky Linux</li><li>SSH</li><li>Bash</li></ul>
+        </div>
+        <details>
+          <summary aria-describedby="laboratorio-title"><span class="expand"><span lang="es">Ver detalles</span><span lang="en">View details</span></span><span class="collapse"><span lang="es">Ocultar detalles</span><span lang="en">Hide details</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><use href="./portfolio/52542d7/media/icons.svg#i-plus"></use></svg></summary>
+          <ul class="case-notes">
+            <li><span lang="es">Instalé Rocky Linux, configuré el adaptador de red y comprobé el acceso remoto desde otra computadora.</span><span lang="en">I installed Rocky Linux, configured the network adapter and verified remote access from another computer.</span></li>
+            <li><span lang="es">Preparé el entorno para hacer pruebas de rendimiento y evaluar cambios de configuración fuera de producción.</span><span lang="en">I prepared the environment for performance tests and configuration changes outside production.</span></li>
+          </ul>
+        </details>
+      </article>
     </div>
   </section>
   <section id="servicios" class="section wrap services">
